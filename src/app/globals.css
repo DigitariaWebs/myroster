@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Définition des couleurs pour Tailwind v4 */
+  --color-border: hsl(var(--border));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-secondary: hsl(var(--secondary));
+  
+  /* Rayon des bordures inspiré de l'interface mobile */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Animation de flottement pour les images d'athlètes */
+  --animate-float: float 6s ease-in-out infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  /* Couleurs basées sur le design épuré des captures */
+  --background: 0 0% 100%;       /* Fond blanc pur */
+  --foreground: 240 10% 3.9%;    /* Texte noir profond */
+  --primary: 221.2 83.2% 53.3%;  /* Bleu du bouton "Continue" */
+  --secondary: 240 4.8% 95.9%;   /* Gris très clair pour les cartes non-sélectionnées */
+  --border: 240 5.9% 90%;        /* Couleur de bordure subtile */
+}
+
+@layer base {
+  * {
+    /* Maintenant border-border fonctionnera car on l'a défini dans @theme */
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+html {
+  scroll-behavior: smooth;
 }
